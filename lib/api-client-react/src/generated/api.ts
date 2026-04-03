@@ -13,7 +13,12 @@ import type {
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  EnquirySignal,
+  HealthStatus,
+  JobFlowSignal,
+  SenseSummary,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
 import type { ErrorType } from "../custom-fetch";
@@ -92,6 +97,234 @@ export function useHealthCheck<
   request?: SecondParameter<typeof customFetch>;
 }): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
   const queryOptions = getHealthCheckQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns all enquiry signal categories and counts
+ * @summary List enquiry signals
+ */
+export const getListEnquirySignalsUrl = () => {
+  return `/api/sense/enquiry-signals`;
+};
+
+export const listEnquirySignals = async (
+  options?: RequestInit,
+): Promise<EnquirySignal[]> => {
+  return customFetch<EnquirySignal[]>(getListEnquirySignalsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getListEnquirySignalsQueryKey = () => {
+  return [`/api/sense/enquiry-signals`] as const;
+};
+
+export const getListEnquirySignalsQueryOptions = <
+  TData = Awaited<ReturnType<typeof listEnquirySignals>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listEnquirySignals>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getListEnquirySignalsQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof listEnquirySignals>>
+  > = ({ signal }) => listEnquirySignals({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof listEnquirySignals>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type ListEnquirySignalsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof listEnquirySignals>>
+>;
+export type ListEnquirySignalsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary List enquiry signals
+ */
+
+export function useListEnquirySignals<
+  TData = Awaited<ReturnType<typeof listEnquirySignals>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listEnquirySignals>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getListEnquirySignalsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns all job flow stage counts
+ * @summary List job flow signals
+ */
+export const getListJobFlowSignalsUrl = () => {
+  return `/api/sense/job-flow-signals`;
+};
+
+export const listJobFlowSignals = async (
+  options?: RequestInit,
+): Promise<JobFlowSignal[]> => {
+  return customFetch<JobFlowSignal[]>(getListJobFlowSignalsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getListJobFlowSignalsQueryKey = () => {
+  return [`/api/sense/job-flow-signals`] as const;
+};
+
+export const getListJobFlowSignalsQueryOptions = <
+  TData = Awaited<ReturnType<typeof listJobFlowSignals>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listJobFlowSignals>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getListJobFlowSignalsQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof listJobFlowSignals>>
+  > = ({ signal }) => listJobFlowSignals({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof listJobFlowSignals>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type ListJobFlowSignalsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof listJobFlowSignals>>
+>;
+export type ListJobFlowSignalsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary List job flow signals
+ */
+
+export function useListJobFlowSignals<
+  TData = Awaited<ReturnType<typeof listJobFlowSignals>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listJobFlowSignals>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getListJobFlowSignalsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns combined summary of incoming vs completed work
+ * @summary Get sense summary
+ */
+export const getGetSenseSummaryUrl = () => {
+  return `/api/sense/summary`;
+};
+
+export const getSenseSummary = async (
+  options?: RequestInit,
+): Promise<SenseSummary> => {
+  return customFetch<SenseSummary>(getGetSenseSummaryUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetSenseSummaryQueryKey = () => {
+  return [`/api/sense/summary`] as const;
+};
+
+export const getGetSenseSummaryQueryOptions = <
+  TData = Awaited<ReturnType<typeof getSenseSummary>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getSenseSummary>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetSenseSummaryQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getSenseSummary>>> = ({
+    signal,
+  }) => getSenseSummary({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getSenseSummary>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetSenseSummaryQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getSenseSummary>>
+>;
+export type GetSenseSummaryQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get sense summary
+ */
+
+export function useGetSenseSummary<
+  TData = Awaited<ReturnType<typeof getSenseSummary>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getSenseSummary>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetSenseSummaryQueryOptions(options);
 
   const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
     queryKey: QueryKey;

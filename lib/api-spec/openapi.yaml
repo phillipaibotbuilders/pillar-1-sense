@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: sense
+    description: SENSE clarity layer signals
 paths:
   /healthz:
     get:
@@ -24,6 +26,53 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /sense/enquiry-signals:
+    get:
+      operationId: listEnquirySignals
+      tags: [sense]
+      summary: List enquiry signals
+      description: Returns all enquiry signal categories and counts
+      responses:
+        "200":
+          description: Enquiry signals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EnquirySignal"
+
+  /sense/job-flow-signals:
+    get:
+      operationId: listJobFlowSignals
+      tags: [sense]
+      summary: List job flow signals
+      description: Returns all job flow stage counts
+      responses:
+        "200":
+          description: Job flow signals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/JobFlowSignal"
+
+  /sense/summary:
+    get:
+      operationId: getSenseSummary
+      tags: [sense]
+      summary: Get sense summary
+      description: Returns combined summary of incoming vs completed work
+      responses:
+        "200":
+          description: Summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SenseSummary"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +83,56 @@ components:
       required:
         - status
 
+    EnquirySignal:
+      type: object
+      properties:
+        id:
+          type: integer
+        category:
+          type: string
+        count:
+          type: integer
+      required:
+        - id
+        - category
+        - count
+
+    JobFlowSignal:
+      type: object
+      properties:
+        id:
+          type: integer
+        stage:
+          type: string
+        count:
+          type: integer
+      required:
+        - id
+        - stage
+        - count
+
+    SenseSummary:
+      type: object
+      properties:
+        incoming_count:
+          type: integer
+        completed_count:
+          type: integer
+        top_enquiry_category:
+          type: string
+        top_enquiry_count:
+          type: integer
+        top_enquiry_total:
+          type: integer
+        stalled_stage:
+          type: string
+        stalled_count:
+          type: integer
+      required:
+        - incoming_count
+        - completed_count
+        - top_enquiry_category
+        - top_enquiry_count
+        - top_enquiry_total
+        - stalled_stage
+        - stalled_count

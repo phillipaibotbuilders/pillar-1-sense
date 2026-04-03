@@ -14,3 +14,43 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Returns all enquiry signal categories and counts
+ * @summary List enquiry signals
+ */
+export const ListEnquirySignalsResponseItem = zod.object({
+  id: zod.number(),
+  category: zod.string(),
+  count: zod.number(),
+});
+export const ListEnquirySignalsResponse = zod.array(
+  ListEnquirySignalsResponseItem,
+);
+
+/**
+ * Returns all job flow stage counts
+ * @summary List job flow signals
+ */
+export const ListJobFlowSignalsResponseItem = zod.object({
+  id: zod.number(),
+  stage: zod.string(),
+  count: zod.number(),
+});
+export const ListJobFlowSignalsResponse = zod.array(
+  ListJobFlowSignalsResponseItem,
+);
+
+/**
+ * Returns combined summary of incoming vs completed work
+ * @summary Get sense summary
+ */
+export const GetSenseSummaryResponse = zod.object({
+  incoming_count: zod.number(),
+  completed_count: zod.number(),
+  top_enquiry_category: zod.string(),
+  top_enquiry_count: zod.number(),
+  top_enquiry_total: zod.number(),
+  stalled_stage: zod.string(),
+  stalled_count: zod.number(),
+});

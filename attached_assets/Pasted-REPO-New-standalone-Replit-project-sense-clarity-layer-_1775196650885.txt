@@ -1,0 +1,270 @@
+REPO: New standalone Replit project — sense-clarity-layer-v1
+
+TASK: Build SENSE_V1 — Sensemaking Layer as a real standalone execution product
+
+CONTEXT:
+This is the third execution product completing the CAPTURE / CONTROL / SENSE system.
+
+CAPTURE_V1 and CONTROL_V1 already exist as live products.
+SENSE_V1 must use their visible data logic as conceptual source, but this build is a standalone runtime product.
+
+This system must NOT become analytics software.
+It must NOT become an AI advisor.
+It must NOT recommend, prioritise, or decide anything.
+
+Use the SENSE_V1 product archetype as the strict source of truth.
+
+OBJECTIVE:
+Build a clean, mobile-first runtime screen that reveals clear observable patterns from business activity so the user can understand what is actually happening.
+
+The screen must feel like:
+- a mirror
+- a quiet realisation
+- a clarity layer
+
+It must NOT feel like:
+- a dashboard
+- a control panel
+- an analytics suite
+- a recommendation engine
+
+---
+
+1. DATA MODEL
+
+Create a minimal persistent dataset that supports visible pattern display.
+
+You may use two simple entities if needed:
+
+A. enquiry_signal
+Fields:
+- id
+- category (text)
+- count (integer)
+
+B. job_flow_signal
+Fields:
+- id
+- stage (enum/string)
+- count (integer)
+
+Optional combined summary:
+- incoming_count
+- completed_count
+
+This dataset exists only to render visible patterns.
+Do NOT add analytics logic, scoring, weighting, prediction, or recommendation.
+
+Persistent storage required.
+
+---
+
+2. PRIMARY RUNTIME SCREEN
+
+Build a single main screen with this exact runtime structure:
+
+HEADER
+
+Headline:
+What’s actually happening
+
+Subtext:
+A clear view of your current activity.
+
+CLARITY CARD 1
+Title:
+Most enquiries are for boiler repair
+
+Data:
+7 out of 10 enquiries
+
+CLARITY CARD 2
+Title:
+Jobs remain in “in progress”
+
+Data:
+5 jobs currently in this stage
+
+CLARITY CARD 3
+Title:
+More work is coming in than being completed
+
+Data:
+10 new enquiries vs 3 completed jobs
+
+REFLECTION
+Text:
+What does this tell you?
+
+PRIMARY ACTION
+Button:
+Back to your work
+
+Rules:
+- cards must be vertically stacked
+- one observation per card
+- no charts unless absolutely minimal
+- no icons unless extremely subtle
+- no extra sections
+- the screen must end after the button
+
+---
+
+3. COMPLETION BRIDGE SCREEN
+
+Create a second screen/page for the SENSE completion bridge.
+
+Structure:
+
+HEADER
+SENSE — Completion Bridge
+
+PRIMARY REALISATION
+Now you can see it
+
+Subtext
+What was unclear is now visible.
+
+REFLECTION BLOCK
+You've seen how work is actually flowing.
+Not assumed. Not remembered. Visible.
+
+PATTERN BLOCK
+A pattern, now clear
+
+Work is entering faster than it is moving forward.
+Some jobs are not progressing beyond their current stage.
+
+OWNERSHIP BLOCK
+What happens next is not a system decision.
+
+It's yours.
+
+CHOICE BLOCK
+You can leave things as they are.
+
+Or change how work moves.
+
+Nothing here decides that for you.
+
+ACTIONS
+Primary:
+Back to your work
+
+Secondary:
+Open CONTROL
+
+Rules:
+- no advice
+- no “next best action”
+- no AI language
+- no explanatory sections
+- no extra imagery blocks
+- no design-system commentary
+- no icons section
+- one screen feel only
+
+---
+
+4. FIRST USE EXPERIENCE
+
+Add a simple first-use entry state before the main SENSE screen.
+
+Banner / opening block text:
+
+SENSE
+
+This layer does not decide.
+It makes patterns visible.
+
+Before anything else:
+1. Look at what repeats
+2. Notice where work remains
+3. See the imbalance
+
+This is not analysis.
+This is clarity.
+
+Checklist items:
+- looked at repetition
+- noticed where work remains
+- saw the imbalance
+
+Behaviour:
+- local state only is acceptable
+- localStorage persistence acceptable
+- no backend changes required for checklist logic
+
+When checklist completes:
+- allow transition to SENSE Completion Bridge
+
+---
+
+5. VISUAL STYLE
+
+- dark mode
+- deep charcoal / black background
+- subtle purple / blue glow accents only
+- generous spacing
+- rounded cards
+- minimal shadows
+- mobile-first
+- calm typography
+- no clutter
+
+The runtime must feel slower, quieter, and cleaner than CAPTURE and CONTROL.
+
+---
+
+6. PROHIBITED FEATURES
+
+Do NOT add:
+- recommendations
+- scoring systems
+- prioritisation
+- automation
+- predictive logic
+- “next best action”
+- advice
+- trend forecasting
+- filters
+- date ranges
+- dropdowns
+- analytics dashboards
+- exports
+- multi-user logic
+- external integrations
+
+---
+
+7. EXECUTION BOUNDARY ENFORCEMENT
+
+The system must:
+- present observable patterns only
+- avoid ranking importance
+- avoid interpreting intent
+- avoid instructing the user
+
+The product must never:
+- tell the user what to do
+- suggest corrective action
+- optimise outcomes
+- behave like an AI consultant
+
+---
+
+8. SAMPLE DATA
+
+Seed only the minimum data needed to render the three clarity cards cleanly for demo/runtime validation.
+
+Keep seed data simple and believable.
+Do not over-seed.
+
+---
+
+OUTPUT:
+Return exactly:
+1. live URL
+2. what is working
+3. any blocking issue
+4. repo/project location

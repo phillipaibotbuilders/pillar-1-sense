@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "SENSE — Clarity Layer"
+version = "1.0.0"
+id = "artifacts/sense-v1"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23162
+
+[services.development]
+run = "pnpm --filter @workspace/sense-v1 run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sense-v1", "run", "build" ]
+publicDir = "artifacts/sense-v1/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23162"
+BASE_PATH = "/"

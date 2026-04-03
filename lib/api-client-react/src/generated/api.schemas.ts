@@ -8,3 +8,25 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface EnquirySignal {
+  id: number;
+  category: string;
+  count: number;
+}
+
+export interface JobFlowSignal {
+  id: number;
+  stage: string;
+  count: number;
+}
+
+export interface SenseSummary {
+  incoming_count: number;
+  completed_count: number;
+  top_enquiry_category: string;
+  top_enquiry_count: number;
+  top_enquiry_total: number;
+  stalled_stage: string;
+  stalled_count: number;
+}
