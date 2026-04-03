@@ -1,6 +1,7 @@
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import ConnectionFooter from "@/components/ConnectionFooter";
 import { 
   useListEnquirySignals, 
   getListEnquirySignalsQueryKey,
@@ -107,6 +108,8 @@ export default function SenseMain() {
             Back to your work
           </Button>
         </section>
+
+        <ConnectionFooter />
 
       </div>
     </div>

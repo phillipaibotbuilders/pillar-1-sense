@@ -1,5 +1,6 @@
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
+import ConnectionFooter from "@/components/ConnectionFooter";
 
 export default function SenseBridge() {
   const [, setLocation] = useLocation();
@@ -72,6 +73,8 @@ export default function SenseBridge() {
             Open CONTROL
           </Button>
         </div>
+
+        <ConnectionFooter />
 
       </div>
     </div>
