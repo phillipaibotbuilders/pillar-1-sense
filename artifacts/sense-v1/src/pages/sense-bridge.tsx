@@ -17,7 +17,7 @@ export default function SenseBridge() {
       <div className="w-full max-w-[420px] flex flex-col gap-16 animate-in fade-in duration-1000">
         
         <header className="flex flex-col gap-2 opacity-60">
-          <p className="text-sm tracking-[0.2em] uppercase">SENSE — Completion Bridge</p>
+          <p className="text-sm tracking-[0.2em] uppercase">Work Clarity — Completion Bridge</p>
         </header>
 
         <section className="flex flex-col gap-4">

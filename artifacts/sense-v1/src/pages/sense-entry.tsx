@@ -27,15 +27,18 @@ export default function SenseEntry() {
         
         <header className="flex flex-col gap-8">
           <h1 className="text-4xl font-light text-foreground/90 tracking-tighter">
-            SENSE
+            Work Clarity
           </h1>
           
           <div className="flex flex-col gap-2">
             <p className="text-xl text-foreground/80 font-light leading-relaxed">
-              This layer does not decide.
+              This is where patterns in work become visible.
             </p>
             <p className="text-xl text-foreground/80 font-light leading-relaxed">
-              It makes patterns visible.
+              It does not change work or trigger actions.
+            </p>
+            <p className="text-xl text-foreground/80 font-light leading-relaxed">
+              It makes patterns and issues visible.
             </p>
           </div>
         </header>
@@ -89,7 +92,7 @@ export default function SenseEntry() {
             disabled={!allChecked}
             className="w-full h-14 text-lg font-normal rounded-xl bg-primary/10 text-primary hover:bg-primary/20 hover:text-primary-foreground border border-primary/20 hover:border-primary/50 shadow-[0_0_15px_rgba(var(--primary),0.1)] hover:shadow-[0_0_25px_rgba(var(--primary),0.25)] transition-all duration-500 disabled:opacity-30 disabled:hover:bg-primary/10 disabled:hover:text-primary disabled:shadow-none disabled:border-primary/10 disabled:cursor-not-allowed"
           >
-            Enter SENSE
+            Enter Work Clarity
           </Button>
         </div>
 
