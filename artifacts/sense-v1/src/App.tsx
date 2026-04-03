@@ -1,8 +1,7 @@
-import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
+import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { useEffect } from "react";
 import NotFound from "@/pages/not-found";
 
 import SenseEntry from "./pages/sense-entry";
@@ -18,30 +17,10 @@ const queryClient = new QueryClient({
   },
 });
 
-function HomeRedirect() {
-  const [, setLocation] = useLocation();
-
-  useEffect(() => {
-    if (localStorage.getItem("sense_entry_done")) {
-      setLocation("/sense-main");
-    } else {
-      setLocation("/sense-entry");
-    }
-  }, [setLocation]);
-
-  return (
-    <div className="min-h-[100dvh] w-full flex items-center justify-center bg-background">
-      <div className="animate-pulse text-muted-foreground font-light tracking-widest">
-        ...
-      </div>
-    </div>
-  );
-}
-
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={HomeRedirect} />
+      <Route path="/" component={SenseEntry} />
       <Route path="/sense-entry" component={SenseEntry} />
       <Route path="/sense-main" component={SenseMain} />
       <Route path="/sense-bridge" component={SenseBridge} />
